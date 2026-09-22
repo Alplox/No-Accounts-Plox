@@ -2,8 +2,8 @@
 ! ######################################
 ! Title: No Accounts Plox
 ! Description: Removes banners, popups, buttons and texts that push you to log in or register so you can browse peacefully without an account.
-! Version: 2026.08.23
-! Last modified: 2026-08-23
+! Version: 2026.09.22
+! Last modified: 2026-09-22
 ! Expires: 1 day
 ! Homepage: https://github.com/alplox/No-Accounts-Plox
 ! License: MIT - https://github.com/alplox/No-Accounts-Plox/blob/master/LICENSE
@@ -582,7 +582,7 @@ old.reddit.com##span.subscribe-button
 ! ██      ██   ██ ██   ██    ██    ██    ██ ██         ██    
 !  ██████ ██   ██ ██   ██    ██     ██████  ██         ██    
                                                            
-! 2026-08 redesign: new "wm-" UI, no data-testids, native <dialog> for auth (no more scroll lock)
+! 2026-09 redesign: class names are now obfuscated (x1xxx, no more "wm-" classes); selectors rely on stable IDs, attributes and hrefs.
 ! Hide sign up/login modal (also auto-opens on rate limit / upsells)
 chatgpt.com###mobile-auth-dialog
 
@@ -596,28 +596,31 @@ chatgpt.com##button[command="show-modal"][commandfor="mobile-auth-dialog"]
 chatgpt.com##[id$="product-card-popover"]
 
 ! Hide bottom disclaimer about terms of service and privacy policy
-chatgpt.com##div.wm-app-privacyPositioner
+chatgpt.com##p:has(a[href*="openai.com/terms"])
 
-! Removes the initial assistant welcome heading
-chatgpt.com##h1.wm-app-landingHeading
+! Removes the initial assistant welcome heading (landing page only)
+chatgpt.com##main h1
 
 ! Navigation bar -----------------------------------------------
 ! Hide model/product switcher dropdown buttons ("What can you do?")
-chatgpt.com##button.wm-app-emptyComposerAction
+chatgpt.com##button[data-empty-composer-help]
 
 ! Sidebar -----------------------------------------------
 ! Block "Images" sidebar menu item
-chatgpt.com##a.wm-sidebar-navigationLink[href="https://chatgpt.com/images"]
+chatgpt.com##a[href*="/images"]
 
 ! Block "Apps/Plugins" sidebar menu item
-chatgpt.com##a.wm-sidebar-navigationLink[href="https://chatgpt.com/plugins"]
+chatgpt.com##a[href*="chatgpt.com/plugins"]
+
+! Block sidebar "Deep research" trigger button (opens the upsell product-card popover)
+chatgpt.com##button[data-octane-navigation-item="deep_research"]
 
 ! Block the sidebar login promo panel
-chatgpt.com##section.wm-sidebar-loginPanel
+chatgpt.com##section:has(#sidebar-login-title)
 
 ! Block "View plans and pricing" and "Help" sidebar menu items
-chatgpt.com##a.wm-sidebar-navigationLink[href*="openai.com/chatgpt/pricing"]
-chatgpt.com##a.wm-sidebar-navigationLink[href*="help.openai.com"]
+chatgpt.com##a[href*="openai.com/chatgpt/pricing"]
+chatgpt.com##a[href*="help.openai.com"]
 
 !  End of filters for ChatGPT
 ! ====================================================================================
