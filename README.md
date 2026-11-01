@@ -43,7 +43,7 @@ Designed for use with [uBlock Origin](https://github.com/gorhill/uBlock?tab=read
 
 * [https://www.youtube.com](https://www.youtube.com)
 * [https://www.tiktok.com](https://www.tiktok.com)
-* [https://www.reddit.com](https://www.reddit.com) - [https://old.reddit.com](https://old.reddit.com)
+* [https://www.reddit.com](https://www.reddit.com) - [https://old.reddit.com](https://old.reddit.com) ([AN ACCOUNT IS NOW REQUIRED](https://www.reddit.com/u/spez/s/BaFo6gsw6S))
 * [https://chatgpt.com](https://chatgpt.com)
 * [https://gemini.google.com](https://gemini.google.com)
 * [https://www.pinterest.com](https://www.pinterest.com)

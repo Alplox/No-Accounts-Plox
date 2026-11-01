@@ -2,8 +2,8 @@
 ! ######################################
 ! Title: No Accounts Plox
 ! Description: Removes banners, popups, buttons and texts that push you to log in or register so you can browse peacefully without an account.
-! Version: 2026.09.22
-! Last modified: 2026-09-22
+! Version: 2026.11.01
+! Last modified: 2026-11-01
 ! Expires: 1 day
 ! Homepage: https://github.com/alplox/No-Accounts-Plox
 ! License: MIT - https://github.com/alplox/No-Accounts-Plox/blob/master/LICENSE
@@ -85,6 +85,18 @@ youtube.com##ytd-guide-signin-promo-renderer
 
 ! Remove every entry that requires login or only exists when logged in
 youtube.com##ytd-guide-entry-renderer a[href="/feed/subscriptions"]
+
+! Hide "YouTube Labs" sidebar entry
+youtube.com##ytd-guide-entry-renderer:has(a[href="/labs"])
+youtube.com##ytd-mini-guide-entry-renderer:has(a[href="/labs"])
+
+! Hide "Memberships" sidebar entry (channel memberships)
+youtube.com##ytd-guide-entry-renderer:has-text(/Memberships|Membresías/i)
+youtube.com##ytd-mini-guide-entry-renderer:has-text(/Memberships|Membresías/i)
+
+! Hide "Report history" (historial de denuncias) sidebar entry
+youtube.com##ytd-guide-entry-renderer:has-text(/Report history|Historial de denuncias/i)
+youtube.com##ytd-mini-guide-entry-renderer:has-text(/Report history|Historial de denuncias/i)
 youtube.com##ytd-mini-guide-entry-renderer a[href="/feed/subscriptions"]
 youtube.com##ytd-guide-entry-renderer a[href="/feed/you"]
 youtube.com##ytd-mini-guide-entry-renderer a[href="/feed/you"]
@@ -108,11 +120,14 @@ youtube.com###copyright
 youtube.com##:fullscreen #player-full-bleed-container, :fullscreen #full-bleed-container:style(max-height: calc(100vh) !important;)
 
 ! Increase the maximum height of the video player when in theater mode to use full viewport height minus top bar
-youtube.com##:has([is-theater-mode]) #player-full-bleed-container, :has([is-theater-mode]) #full-bleed-container:style(max-height: calc(100vh - 52px) !important; height: 100vh !important;)
+! youtube.com##:has([is-theater-mode]) #player-full-bleed-container, :has([is-theater-mode]) #full-bleed-container:style(max-height: calc(100vh - 52px) !important; height: 100vh !important;)
 
 ! Disable clicks on segmented Like/Dislike buttons, keep icons visible, avoid opening YouTube "Like this video?" sign-in modal
 youtube.com##segmented-like-dislike-button-view-model button.yt-spec-button-shape-next--segmented-start:style(pointer-events: none !important; opacity: 0.3 !important)
 youtube.com##segmented-like-dislike-button-view-model button.yt-spec-button-shape-next--segmented-end:style(pointer-events: none !important; opacity: 0.3 !important)
+
+! Hide YouTube Premium mealbar promo popup on watch pages
+youtube.com##yt-mealbar-promo-renderer
 
 ! "Download", "Save to playlist", "Become a sponsor", "Subscribe" and "Join" buttons that require login
 ! "Download" button
@@ -120,6 +135,10 @@ youtube.com##button.yt-spec-button-shape-next--icon-leading[aria-label="Descarga
 youtube.com##button.yt-spec-button-shape-next--icon-leading[aria-label="Download"]
 youtube.com##button.yt-spec-button-shape-next--icon-leading[aria-label="Guardar en una playlist"]
 youtube.com##button.yt-spec-button-shape-next--icon-leading[aria-label="Save to playlist"]
+youtube.com##button[aria-label="Guardar en una playlist"]
+youtube.com##button[aria-label="Save to playlist"]
+! Language-independent: hide the "Save to playlist" button by its bookmark icon
+youtube.com##button:has(path[d^="M19 2H5"])
 ! "Become a sponsor" button                    
 youtube.com##div#sponsor-button         
 ! "Subscribe" button             
@@ -308,16 +327,29 @@ tiktok.com##div[class^="css-"][class*="--DivFixedBottomContainer"]
 
 ! Hide login modals/popups
 tiktok.com##div[class^="css-"][class*="--DivModalContainer"]
+tiktok.com##div[class^="css-"][class*="--DivModalMask"]
 tiktok.com##div#login-modal
 
-! Allow scrolling when body is hidden (to bypass login in scroll lock)
-tiktok.com##body.hidden:style(overflow: initial !important; display: initial !imimportant;)
+! Allow scrolling/interaction when body is hidden or locked (to bypass login in scroll lock)
+! Note: do NOT use `display: initial` (resolves to `inline` and breaks the whole page).
+tiktok.com##body:style(overflow: auto !important; pointer-events: auto !important; display: block !important;)
+tiktok.com##body.hidden:style(overflow: auto !important; pointer-events: auto !important; display: block !important;)
+tiktok.com##body[hidden]:style(overflow: auto !important; pointer-events: auto !important; display: block !important;)
+tiktok.com##body:remove-attr(hidden)
 
 ! Restore pointer events to "non-clickable" links, like recommendations
 tiktok.com##a[class^="css-"][class*="--LinkNonClickable"]:style(pointer-events: auto !important;)
 
+! Restore interaction on main containers in case a transparent overlay disables clicks
+tiktok.com##div#app, main, div[class*="--DivMainContainer"]:style(pointer-events: auto !important;)
+
 ! Hide top-right action bar with "Get Coins", "Get App" and "Login in" buttons
 tiktok.com##div#top-right-action-bar
+
+! Hide side-nav utilities ("Get Coins" / "Consigue Monedas", "Get App" / "Conseguir la aplicación")
+tiktok.com##div[data-e2e="side-nav-utilities"]
+tiktok.com##button[data-e2e="side-nav-utilities-get-coin"]
+tiktok.com##button[data-e2e="side-nav-utilities-get-app"]
 
 ! Removes TikTok onboarding interest selection modal and prevents the forced popup overlay from appearing
 tiktok.com##div[id=":r2t:"]
@@ -582,7 +614,7 @@ old.reddit.com##span.subscribe-button
 ! ██      ██   ██ ██   ██    ██    ██    ██ ██         ██    
 !  ██████ ██   ██ ██   ██    ██     ██████  ██         ██    
                                                            
-! 2026-09 redesign: class names are now obfuscated (x1xxx, no more "wm-" classes); selectors rely on stable IDs, attributes and hrefs.
+! 2026-11 update: ChatGPT changed again; promo panels and locked composer tools resurfaced.
 ! Hide sign up/login modal (also auto-opens on rate limit / upsells)
 chatgpt.com###mobile-auth-dialog
 
@@ -599,7 +631,7 @@ chatgpt.com##[id$="product-card-popover"]
 chatgpt.com##p:has(a[href*="openai.com/terms"])
 
 ! Removes the initial assistant welcome heading (landing page only)
-chatgpt.com##main h1
+chatgpt.com##h1
 
 ! Navigation bar -----------------------------------------------
 ! Hide model/product switcher dropdown buttons ("What can you do?")
@@ -610,13 +642,30 @@ chatgpt.com##button[data-empty-composer-help]
 chatgpt.com##a[href*="/images"]
 
 ! Block "Apps/Plugins" sidebar menu item
-chatgpt.com##a[href*="chatgpt.com/plugins"]
+chatgpt.com##a[data-octane-navigation-item="apps"]
+chatgpt.com##a[href*="/plugins"]
 
 ! Block sidebar "Deep research" trigger button (opens the upsell product-card popover)
 chatgpt.com##button[data-octane-navigation-item="deep_research"]
 
 ! Block the sidebar login promo panel
-chatgpt.com##section:has(#sidebar-login-title)
+chatgpt.com##section:has(button[command="show-modal"][commandfor="mobile-auth-dialog"])
+chatgpt.com##section:contains(Get responses tailored to you)
+chatgpt.com##section:contains(Obtén respuestas personalizadas para ti)
+
+! Block the "smarter responses" upsell message in the empty state
+chatgpt.com##aside:has(button[command="show-modal"][commandfor="mobile-auth-dialog"]) p
+chatgpt.com##p:contains(You’ll get smarter responses)
+chatgpt.com##p:contains(Obtén respuestas personalizadas)
+
+! Hide the "Log in to use..." hint inside the composer actions popover
+chatgpt.com###octane-mobile-composer-actions-popover p
+
+! Hide login/signup buttons in the "Clear current chat?" dialog
+chatgpt.com##button[data-mobile-auth-entry-point="new_chat_modal"]
+
+! Hide the login/signup push message in the "Clear current chat?" dialog
+chatgpt.com##p#mobile-new-chat-description
 
 ! Block "View plans and pricing" and "Help" sidebar menu items
 chatgpt.com##a[href*="openai.com/chatgpt/pricing"]
@@ -643,10 +692,13 @@ gemini.google.com##div.right-section a[href*="one.google.com/ai"]
 gemini.google.com##div.right-section a[href*="workspace.google.com/solutions/ai"]
 ! Hides the top-right Google/Gemini sign-in
 gemini.google.com##div.boqOnegoogleliteOgbOneGoogleBar a[href*="accounts.google.com/ServiceLogin"]
+gemini.google.com##div.boqOnegoogleliteOgbOneGoogleBar
+gemini.google.com##div.top-bar-actions
 
 ! Sidebar -----------------------------------------------
-! Hides the signed-out "Accede para guardar la actividad" prompt in the sidebar (replaces conversations-list-signed-out)
-gemini.google.com##[data-test-id="sidenav-error-message"]
+! Hides the signed-out "Sign in to save activity" prompt in the sidebar
+gemini.google.com##div.chat-history
+gemini.google.com##.sidenav-with-history-container .chat-history
 
 ! Hides the "View subscriptions" menu entry in Gemini settings/menu
 gemini.google.com##a[data-test-id="desktop-view-subscriptions-button"]
@@ -677,8 +729,11 @@ gemini.google.com##toolbox-drawer
 gemini.google.com##[data-test-id="mavatar-sign-in-icon-button"]
 gemini.google.com##[data-test-id="mavatar-sign-in-button"]
 
-! Hides remaining "sign-in" tonal buttons without a test-id
-gemini.google.com##div.signed-out-buttons
+! Hides remaining "sign-in" buttons in the sidebar footer
+gemini.google.com##div.mavatar-footer-row
+
+! Hides the bottom sign-in nudge toast ("Accede para vincular las apps de Google...")
+gemini.google.com##sign-in-nudge
 
 ! Hides the Gemini model picker/switcher button (Flash, Pro, etc.)
 gemini.google.com##button[data-test-id="bard-mode-menu-button"]
