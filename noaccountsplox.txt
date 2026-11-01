@@ -327,8 +327,14 @@ tiktok.com##div[class^="css-"][class*="--DivFixedBottomContainer"]
 
 ! Hide login modals/popups
 tiktok.com##div[class^="css-"][class*="--DivModalContainer"]
+tiktok.com##div[class^="css-"][class*="--DivModalContainer"]:remove()
 tiktok.com##div[class^="css-"][class*="--DivModalMask"]
+tiktok.com##div[class^="css-"][class*="--DivModalMask"]:remove()
 tiktok.com##div#login-modal
+tiktok.com##div#login-modal:remove()
+tiktok.com##div[data-e2e="login-modal"]:remove()
+tiktok.com##div#loginModalContentContainer:remove()
+tiktok.com##div#loginContainer:remove()
 
 ! Allow scrolling/interaction when body is hidden or locked (to bypass login in scroll lock)
 ! Note: do NOT use `display: initial` (resolves to `inline` and breaks the whole page).
@@ -336,6 +342,8 @@ tiktok.com##body:style(overflow: auto !important; pointer-events: auto !importan
 tiktok.com##body.hidden:style(overflow: auto !important; pointer-events: auto !important; display: block !important;)
 tiktok.com##body[hidden]:style(overflow: auto !important; pointer-events: auto !important; display: block !important;)
 tiktok.com##body:remove-attr(hidden)
+! https://old.reddit.com/r/uBlockOrigin/comments/gu0rsg/prevent_sites_from_blocking_scroll/fsgd9yt/
+tiktok.com##body,html:style(overflow: auto !important)
 
 ! Restore pointer events to "non-clickable" links, like recommendations
 tiktok.com##a[class^="css-"][class*="--LinkNonClickable"]:style(pointer-events: auto !important;)
